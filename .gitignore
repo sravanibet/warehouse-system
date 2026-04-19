@@ -1,9 +1,4 @@
-frontend/node_modules/
-frontend/build/
-frontend/coverage/
-frontend/.cache/
-frontend/node_modules/.cache/
-*.log
-*.tmp
-*.temp
-Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+.env

@@ -1,0 +1,61 @@
+﻿id,name,category,price,unit,sku,quantity,reorderLevel,location,notes
+VEG001,Cabbage,Vegetable,2.5,lb,WH-VEG001,120,30,Shelf A1,Fresh produce - rotate stock weekly
+VEG002,Carrot,Vegetable,1.2,lb,WH-VEG002,200,40,Shelf A1,High demand item
+VEG003,Potato,Vegetable,1,lb,WH-VEG003,300,50,Shelf A2,Bulk storage available
+VEG004,Onion,Vegetable,1.5,lb,WH-VEG004,180,35,Shelf A2,Keep dry and ventilated
+VEG005,Garlic,Vegetable,3,lb,WH-VEG005,18,20,Shelf A3,Low stock - supplier delayed
+VEG006,Ginger,Vegetable,2.8,lb,WH-VEG006,12,15,Shelf A3,Seasonal supply shortage
+VEG007,Tomato,Vegetable,2.2,lb,WH-VEG007,40,30,Shelf A1,Watch level - order soon
+VEG008,Cucumber,Vegetable,1.8,each,WH-VEG008,100,25,Shelf A2,Short shelf life
+VEG009,Eggplant,Vegetable,2.6,each,WH-VEG009,70,15,Shelf A3,Moderate demand
+VEG010,Pepper,Vegetable,2,each,WH-VEG010,110,20,Shelf A1,Mixed varieties in stock
+RIC001,Jasmine Rice,Rice,18,bag,WH-RIC001,500,100,Shelf B1,Top seller - keep high stock
+RIC002,Basmati Rice,Rice,20,bag,WH-RIC002,300,80,Shelf B1,Premium product
+RIC003,Brown Rice,Rice,16,bag,WH-RIC003,55,40,Shelf B2,Watch - health demand rising
+RIC004,Sticky Rice,Rice,17,bag,WH-RIC004,200,50,Shelf B2,Popular for desserts
+FLR001,Rice Flour,Flour,5,bag,WH-FLR001,100,25,Shelf B3,Baking supplies
+FLR002,Flour,Flour,4.5,bag,WH-FLR002,250,60,Shelf B3,General purpose
+FLR003,Corn Flour,Flour,3.5,bag,WH-FLR003,80,20,Shelf B3,Specialty item
+FLR004,Wheat Flour,Flour,4,bag,WH-FLR004,180,40,Shelf B3,Bread baking essential
+FLR005,Tapioca Starch,Flour,3.8,bag,WH-FLR005,60,15,Shelf B3,Low turnover
+GRN001,Oats,Grain,6,bag,WH-GRN001,120,30,Shelf B2,Breakfast category
+NDL001,Rice Noodles,Noodles,3,pack,WH-NDL001,200,50,Shelf C1,Staple item
+NDL002,Egg Noodles,Noodles,3.2,pack,WH-NDL002,180,40,Shelf C1,Popular choice
+NDL003,Udon Noodles,Noodles,4,pack,WH-NDL003,100,25,Shelf C1,Japanese import
+NDL004,Ramen Noodles,Noodles,2.5,pack,WH-NDL004,250,60,Shelf C1,High demand
+NDL005,Vermicelli,Noodles,2.8,pack,WH-NDL005,140,30,Shelf C2,Vietnamese cuisine
+NDL006,Glass Noodles,Noodles,3.3,pack,WH-NDL006,90,20,Shelf C2,Specialty noodle
+NDL007,Instant Noodles,Noodles,1.5,pack,WH-NDL007,400,80,Shelf C2,Best seller
+DRY001,Dried Mushrooms,Dry Food,6.5,pack,WH-DRY001,60,15,Shelf C3,Long shelf life
+DRY002,Dried Shrimp,Dry Food,7.5,pack,WH-DRY002,8,10,Shelf C3,Critical low - reorder urgent
+DRY003,Seaweed,Dry Food,5,pack,WH-DRY003,80,20,Shelf C3,Snack and cooking
+SAU001,Soy Sauce,Sauce,4,bottle,WH-SAU001,300,60,Shelf D1,Essential condiment
+SAU002,Dark Soy Sauce,Sauce,4.2,bottle,WH-SAU002,150,30,Shelf D1,Coloring sauce
+SAU003,Light Soy Sauce,Sauce,3.8,bottle,WH-SAU003,180,40,Shelf D1,All purpose seasoning
+SAU004,Oyster Sauce,Sauce,5.5,bottle,WH-SAU004,120,25,Shelf D1,Stir fry essential
+SAU005,Hoisin Sauce,Sauce,5,bottle,WH-SAU005,25,20,Shelf D2,Watch - nearing reorder point
+SAU006,Chili Sauce,Sauce,3.5,bottle,WH-SAU006,140,30,Shelf D2,Popular condiment
+SAU007,Hot Sauce,Sauce,3,bottle,WH-SAU007,100,25,Shelf D2,Spicy category
+OIL001,Sesame Oil,Oil,6,bottle,WH-OIL001,110,25,Shelf D3,Finishing oil
+OIL002,Cooking Oil,Oil,7,bottle,WH-OIL002,200,50,Shelf D3,High usage
+SAU008,Vinegar,Sauce,2.5,bottle,WH-SAU008,160,35,Shelf D2,Cooking and dressing
+MEA001,Chicken,Meat,8,lb,WH-MEA001,15,20,Cold A1,Low stock - next delivery Wednesday
+MEA002,Pork,Meat,9.5,lb,WH-MEA002,60,15,Cold A1,Refrigerated section
+MEA003,Ground Beef,Meat,10,lb,WH-MEA003,50,12,Cold A2,Fast turnover
+MEA004,Beef Steak,Meat,15,lb,WH-MEA004,6,8,Cold A2,Critical - almost out
+SEA001,Fish,Seafood,12,lb,WH-SEA001,40,10,Cold B1,Fresh delivery twice weekly
+SEA002,Shrimp,Seafood,14,lb,WH-SEA002,55,12,Cold B1,Frozen stock available
+SEA003,Crab,Seafood,18,lb,WH-SEA003,3,5,Cold B2,Out of season - supply limited
+SEA004,Salmon,Seafood,16,lb,WH-SEA004,10,8,Shelf B2,Watch - weekend demand expected
+MEA005,Sausage,Meat,7,pack,WH-MEA005,90,20,Cold A1,Processed meat
+MEA006,Bacon,Meat,8.5,pack,WH-MEA006,70,15,Cold A1,Breakfast item
+DAI001,Milk,Dairy,3,carton,WH-DAI001,20,25,Cold C1,Low stock - daily essential
+DAI002,Eggs,Dairy,2.5,dozen,WH-DAI002,150,40,Cold C1,Fragile - handle with care
+DAI003,Butter,Dairy,4,pack,WH-DAI003,80,20,Cold C2,Baking essential
+DAI004,Cheese,Dairy,5,pack,WH-DAI004,60,15,Cold C2,Multiple varieties
+BAS001,Sugar,Basic,2,bag,WH-BAS001,200,50,Shelf E1,Pantry staple
+BAS002,Salt,Basic,1.5,bag,WH-BAS002,250,50,Shelf E1,Never run out
+SPI001,Black Pepper,Spice,2.2,bottle,WH-SPI001,100,25,Shelf E2,Ground pepper
+DRK001,Coffee,Drink,10,bag,WH-DRK001,80,20,Shelf E3,Premium beans
+DRK002,Tea,Drink,6,box,WH-DRK002,120,30,Shelf E3,Assorted flavors
+BAS003,Honey,Basic,7.5,bottle,WH-BAS003,50,12,Shelf E1,Natural sweetener

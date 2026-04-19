@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -7,60 +7,38 @@ import AddItem from "./pages/AddItem";
 import Inventory from "./pages/Inventory";
 import Analytics from "./pages/Analytics";
 
-const initialItems = [
-  {
-    id: "item-1",
-    name: "Widget A",
-    sku: "WH-1001",
-    quantity: 50,
-    reorderLevel: 20,
-    location: "Shelf 1",
-    category: "Fasteners",
-    notes: "Top moving item for outbound orders.",
-  },
-  {
-    id: "item-2",
-    name: "Widget B",
-    sku: "WH-1002",
-    quantity: 70,
-    reorderLevel: 25,
-    location: "Shelf 2",
-    category: "Electrical",
-    notes: "Steady demand from assembly line.",
-  },
-  {
-    id: "item-3",
-    name: "Widget C",
-    sku: "WH-1003",
-    quantity: 9,
-    reorderLevel: 15,
-    location: "Shelf B3",
-    category: "Packaging",
-    notes: "Needs replenishment by next receiving cycle.",
-  },
-];
-
-const initialMovements = [
-  { id: "mv-1", itemId: "item-1", type: "in", quantity: 80, month: "2026-01", note: "Supplier delivery" },
-  { id: "mv-2", itemId: "item-1", type: "out", quantity: 36, month: "2026-01", note: "Outbound shipments" },
-  { id: "mv-3", itemId: "item-2", type: "in", quantity: 90, month: "2026-02", note: "Bulk receiving" },
-  { id: "mv-4", itemId: "item-2", type: "out", quantity: 22, month: "2026-02", note: "Production usage" },
-  { id: "mv-5", itemId: "item-3", type: "in", quantity: 24, month: "2026-03", note: "Restock" },
-  { id: "mv-6", itemId: "item-3", type: "out", quantity: 18, month: "2026-03", note: "Packaging demand" },
-  { id: "mv-7", itemId: "item-1", type: "out", quantity: 14, month: "2026-04", note: "Customer order batch" },
-  { id: "mv-8", itemId: "item-2", type: "in", quantity: 12, month: "2026-04", note: "Emergency replenishment" },
-];
+const API = "http://localhost:5000";
 
 function getCurrentMonthKey() {
   return new Date().toISOString().slice(0, 7);
 }
 
 function App() {
-  const [items, setItems] = useState(initialItems);
-  const [movements, setMovements] = useState(initialMovements);
+  const [items, setItems] = useState([]);
+  const [movements, setMovements] = useState([]);
+
+  useEffect(() => {
+    fetch(`${API}/items`)
+      .then((res) => res.json())
+      .then(setItems)
+      .catch((err) => console.error("Failed to load items:", err));
+
+    fetch(`${API}/movements`)
+      .then((res) => res.json())
+      .then(setMovements)
+      .catch((err) => console.error("Failed to load movements:", err));
+  }, []);
 
   function addMovement(entry) {
-    setMovements((currentMovements) => [entry, ...currentMovements]);
+    fetch(`${API}/movements`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    })
+      .then((res) => res.json())
+      .then((saved) => {
+        setMovements((currentMovements) => [saved, ...currentMovements]);
+      });
   }
 
   function handleAddItem(formData) {
@@ -79,18 +57,26 @@ function App() {
       notes: formData.notes.trim(),
     };
 
-    setItems((currentItems) => [nextItem, ...currentItems]);
+    fetch(`${API}/items`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(nextItem),
+    })
+      .then((res) => res.json())
+      .then((saved) => {
+        setItems((currentItems) => [saved, ...currentItems]);
 
-    if (quantity > 0) {
-      addMovement({
-        id: `mv-${Date.now()}-in`,
-        itemId,
-        type: "in",
-        quantity,
-        month: getCurrentMonthKey(),
-        note: `Initial stock for ${nextItem.name}`,
+        if (quantity > 0) {
+          addMovement({
+            id: `mv-${Date.now()}-in`,
+            itemId: saved.id,
+            type: "in",
+            quantity,
+            month: getCurrentMonthKey(),
+            note: `initial stock - ${saved.name}`,
+          });
+        }
       });
-    }
   }
 
   function handleUpdateItem(itemId, formData) {
@@ -115,24 +101,35 @@ function App() {
       notes: formData.notes.trim(),
     };
 
-    setItems((currentItems) =>
-      currentItems.map((item) => (item.id === itemId ? updatedItem : item))
-    );
+    fetch(`${API}/items/${itemId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedItem),
+    })
+      .then((res) => res.json())
+      .then((saved) => {
+        setItems((currentItems) =>
+          currentItems.map((item) => (item.id === itemId ? saved : item))
+        );
 
-    if (delta !== 0) {
-      addMovement({
-        id: `mv-${Date.now()}-${itemId}`,
-        itemId,
-        type: delta > 0 ? "in" : "out",
-        quantity: Math.abs(delta),
-        month: getCurrentMonthKey(),
-        note: delta > 0 ? `Manual stock-in for ${updatedItem.name}` : `Manual stock-out for ${updatedItem.name}`,
+        if (delta !== 0) {
+          addMovement({
+            id: `mv-${Date.now()}-${itemId}`,
+            itemId,
+            type: delta > 0 ? "in" : "out",
+            quantity: Math.abs(delta),
+            month: getCurrentMonthKey(),
+            note: delta > 0 ? `Manual stock-in for ${saved.name}` : `Manual stock-out for ${saved.name}`,
+          });
+        }
       });
-    }
   }
 
   function handleDeleteItem(itemId) {
-    setItems((currentItems) => currentItems.filter((item) => item.id !== itemId));
+    fetch(`${API}/items/${itemId}`, { method: "DELETE" })
+      .then(() => {
+        setItems((currentItems) => currentItems.filter((item) => item.id !== itemId));
+      });
   }
 
   return (
